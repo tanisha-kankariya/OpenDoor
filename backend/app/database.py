@@ -437,6 +437,18 @@ class DatabaseClient:
             d["is_prepared"] = bool(d["is_prepared"])
             return d
 
+    def delete_document(self, student_id: str, document_name: str) -> bool:
+        if self.use_supabase:
+            self.supabase.table("student_documents").delete().eq("student_id", student_id).eq("document_name", document_name).execute()
+            return True
+        with self._get_conn() as conn:
+            conn.execute(
+                "DELETE FROM student_documents WHERE student_id = ? AND document_name = ?",
+                (student_id, document_name),
+            )
+            conn.commit()
+        return True
+
     # --- Deadline Reminders ---
     def list_reminders(self, student_id: str) -> List[Dict[str, Any]]:
         if self.use_supabase:

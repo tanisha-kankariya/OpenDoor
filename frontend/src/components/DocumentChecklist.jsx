@@ -11,8 +11,18 @@ import {
   ShieldCheck,
   AlertTriangle,
   Trash2,
+  X,
 } from 'lucide-react';
 import { api } from '../api';
+
+const DEFAULT_DOC_NAMES = new Set([
+  'Academic marksheets',
+  'Income certificate',
+  'Identity proof',
+  'Bank details',
+  'Bonafide certificate',
+  'Updated Resume / CV',
+]);
 
 function parseFileMeta(notes) {
   if (!notes) return null;
@@ -143,6 +153,18 @@ export default function DocumentChecklist() {
       setFeedback(`Deleted uploaded file for "${docName}".`);
     } catch (err) {
       setError(err.message || 'Failed to delete file.');
+    }
+  };
+
+  const handleRemoveCustomDoc = async (docName) => {
+    setError('');
+    setFeedback('');
+    try {
+      await api.deleteDocument(docName);
+      setDocuments((prev) => prev.filter((d) => d.document_name !== docName));
+      setFeedback(`Removed "${docName}" from your checklist.`);
+    } catch (err) {
+      setError(err.message || 'Failed to remove document.');
     }
   };
 
@@ -304,6 +326,17 @@ export default function DocumentChecklist() {
                   >
                     {doc.is_prepared ? 'Prepared' : 'Pending'}
                   </span>
+
+                  {!DEFAULT_DOC_NAMES.has(doc.document_name) && (
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveCustomDoc(doc.document_name)}
+                      className="rounded-lg p-1 text-zinc-400 hover:bg-rose-50 hover:text-rose-600"
+                      title="Remove custom document"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             );

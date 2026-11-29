@@ -474,6 +474,27 @@ def delete_uploaded_document(
     return {"document": updated, "deleted": True}
 
 
+@app.delete("/api/documents")
+def remove_document(
+    document_name: str = Query(..., min_length=1),
+    student: Dict[str, Any] = Depends(get_current_student),
+) -> Dict[str, Any]:
+    docs = db.list_documents(student["id"])
+    existing = next((d for d in docs if d["document_name"] == document_name.strip()), None)
+    if existing and existing.get("notes"):
+        try:
+            meta = json.loads(existing["notes"])
+            stored_name = meta.get("stored_name")
+            if stored_name:
+                file_path = UPLOAD_ROOT / str(student["id"]) / Path(stored_name).name
+                if file_path.exists():
+                    file_path.unlink()
+        except Exception:
+            pass
+    db.delete_document(student["id"], document_name.strip())
+    return {"deleted": True, "document_name": document_name.strip()}
+
+
 @app.get("/api/documents/file/{stored_name}")
 def download_document(
     stored_name: str,
