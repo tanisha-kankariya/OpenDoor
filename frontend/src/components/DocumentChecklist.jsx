@@ -10,6 +10,7 @@ import {
   Download,
   ShieldCheck,
   AlertTriangle,
+  Trash2,
 } from 'lucide-react';
 import { api } from '../api';
 
@@ -131,6 +132,20 @@ export default function DocumentChecklist() {
     }
   };
 
+  const handleDeleteFile = async (docName) => {
+    setError('');
+    setFeedback('');
+    try {
+      const res = await api.deleteDocumentFile(docName);
+      setDocuments((prev) =>
+        prev.map((d) => (d.document_name === docName ? res.document : d))
+      );
+      setFeedback(`Deleted uploaded file for "${docName}".`);
+    } catch (err) {
+      setError(err.message || 'Failed to delete file.');
+    }
+  };
+
   const preparedCount = documents.filter((d) => d.is_prepared).length;
   const uploadedCount = documents.filter((d) => parseFileMeta(d.notes) !== null).length;
   const pct = documents.length ? Math.round((preparedCount / documents.length) * 100) : 0;
@@ -247,6 +262,16 @@ export default function DocumentChecklist() {
                           {fileMeta.verification_status}
                         </span>
                       )}
+
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteFile(doc.document_name)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                        title="Delete uploaded file"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        Delete
+                      </button>
                     </>
                   )}
 

@@ -110,6 +110,10 @@ export const api = {
     a.remove();
     window.URL.revokeObjectURL(url);
   },
+  deleteDocumentFile: (documentName) =>
+    request(`/documents/upload?document_name=${encodeURIComponent(documentName)}`, {
+      method: 'DELETE',
+    }),
   getReminders: () => request('/reminders'),
   createReminder: (payload) =>
     request('/reminders', { method: 'POST', body: JSON.stringify(payload) }),

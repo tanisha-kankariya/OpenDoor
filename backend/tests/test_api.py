@@ -86,14 +86,31 @@ def test_full_student_journey():
     assert toggle.status_code == 200
     assert toggle.json()["document"]["is_prepared"] is True
 
-    # 6b. Upload & Download Local Document
+    # 6b. Upload, Verify Error on Mismatch, Download, & Delete Local Document
+    bad_upload = client.post(
+        "/api/documents/upload",
+        headers=headers,
+        data={"document_name": "Income certificate", "category": "Financial"},
+        files={"file": ("random_selfie.pdf", b"%PDF-1.4 " + b"x" * 600, "application/pdf")},
+    )
+    assert bad_upload.status_code == 400
+
     upload_res = client.post(
         "/api/documents/upload",
         headers=headers,
         data={"document_name": "Bonafide certificate", "category": "Academic"},
-        files={"file": ("bonafide_sample.pdf", b"%PDF-1.4 sample content", "application/pdf")},
+        files={"file": ("bonafide_sample.pdf", b"%PDF-1.4 " + b"x" * 600, "application/pdf")},
     )
     assert upload_res.status_code == 200
+    assert upload_res.json()["verification"]["verification_status"] == "Verified"
+
+    del_res = client.delete(
+        "/api/documents/upload",
+        headers=headers,
+        params={"document_name": "Bonafide certificate"},
+    )
+    assert del_res.status_code == 200
+    assert del_res.json()["deleted"] is True
     assert upload_res.json()["uploaded_file"] == "bonafide_sample.pdf"
     assert upload_res.json()["document"]["is_prepared"] is True
 

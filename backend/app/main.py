@@ -372,16 +372,16 @@ def verify_uploaded_document(document_name: str, orig_name: str, ext: str, conte
     expected_words = DOC_KEYWORDS.get(doc_key, [])
 
     if len(content) < 512:
-        return {
-            "verification_status": "Needs Review",
-            "verification_note": f"Valid {ext.upper()} header, but file is unusually small ({len(content)} bytes). Please ensure it is readable.",
-        }
+        raise HTTPException(
+            status_code=400,
+            detail=f"Document verification failed: '{orig_name}' is too small ({len(content)} bytes) or unreadable. Please upload a clear scan.",
+        )
 
     if expected_words and not any(w in fname_lower for w in expected_words):
-        return {
-            "verification_status": "Needs Review",
-            "verification_note": f"Valid {ext.upper()} ({size_kb} KB). Filename doesn't mention '{document_name}'—please double-check you uploaded the right file.",
-        }
+        raise HTTPException(
+            status_code=400,
+            detail=f"Document verification failed: '{orig_name}' does not match '{document_name}'. Please upload the correct document (e.g. filename containing {', '.join(expected_words[:3])}).",
+        )
 
     return {
         "verification_status": "Verified",
@@ -443,6 +443,35 @@ async def upload_document(
         "uploaded_file": orig_name,
         "verification": verification,
     }
+
+
+@app.delete("/api/documents/upload")
+def delete_uploaded_document(
+    document_name: str = Query(..., min_length=1),
+    category: str = Query("General"),
+    student: Dict[str, Any] = Depends(get_current_student),
+) -> Dict[str, Any]:
+    docs = db.list_documents(student["id"])
+    existing = next((d for d in docs if d["document_name"] == document_name.strip()), None)
+    if existing and existing.get("notes"):
+        try:
+            meta = json.loads(existing["notes"])
+            stored_name = meta.get("stored_name")
+            if stored_name:
+                file_path = UPLOAD_ROOT / str(student["id"]) / Path(stored_name).name
+                if file_path.exists():
+                    file_path.unlink()
+        except Exception:
+            pass
+
+    updated = db.upsert_document(
+        student["id"],
+        document_name.strip(),
+        existing["category"] if existing else category,
+        False,
+        "",
+    )
+    return {"document": updated, "deleted": True}
 
 
 @app.get("/api/documents/file/{stored_name}")
