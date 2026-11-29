@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Bot, Send, Loader2, Sparkles } from 'lucide-react';
 import { api } from '../api';
 
@@ -24,6 +24,11 @@ export default function PathBridgeBuddy({ initialOppId = '', defaultLanguage = '
     },
   ]);
   const [sending, setSending] = useState(false);
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages, sending]);
 
   useEffect(() => {
     if (defaultLanguage) setLanguage(defaultLanguage);
@@ -170,6 +175,7 @@ export default function PathBridgeBuddy({ initialOppId = '', defaultLanguage = '
               OpenDoor Buddy is thinking...
             </div>
           )}
+          <div ref={chatEndRef} />
         </div>
 
         <form
