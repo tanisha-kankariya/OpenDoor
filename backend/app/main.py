@@ -1,6 +1,10 @@
+import json
+import re
+from pathlib import Path
 from typing import Any, Dict, List, Optional
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from app.ai_service import (
     chat_with_buddy,
@@ -326,6 +330,71 @@ def toggle_document(
         req.notes or "",
     )
     return {"document": doc}
+
+
+UPLOAD_ROOT = Path(__file__).resolve().parent.parent / "uploads"
+ALLOWED_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
+
+
+@app.post("/api/documents/upload")
+async def upload_document(
+    document_name: str = Form(...),
+    category: str = Form("General"),
+    file: UploadFile = File(...),
+    student: Dict[str, Any] = Depends(get_current_student),
+) -> Dict[str, Any]:
+    orig_name = Path(file.filename or "document").name
+    ext = Path(orig_name).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported file type. Please upload PDF, PNG, JPG, or DOC/DOCX.",
+        )
+
+    content = await file.read()
+    if len(content) == 0:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=400, detail="File too large. Maximum size is 5 MB."
+        )
+
+    safe_base = re.sub(r"[^a-zA-Z0-9_.-]", "_", Path(orig_name).stem)[:60]
+    safe_doc = re.sub(r"[^a-zA-Z0-9_-]", "_", document_name.strip())[:40]
+    stored_filename = f"{safe_doc}_{safe_base}{ext}"
+
+    student_dir = UPLOAD_ROOT / str(student["id"])
+    student_dir.mkdir(parents=True, exist_ok=True)
+    dest_path = student_dir / stored_filename
+    dest_path.write_bytes(content)
+
+    meta_note = json.dumps({
+        "file_name": orig_name,
+        "stored_name": stored_filename,
+        "size_kb": max(1, round(len(content) / 1024)),
+    })
+
+    doc = db.upsert_document(
+        student["id"],
+        document_name.strip(),
+        category.strip() or "General",
+        True,
+        meta_note,
+    )
+    return {"document": doc, "uploaded_file": orig_name}
+
+
+@app.get("/api/documents/file/{stored_name}")
+def download_document(
+    stored_name: str,
+    student: Dict[str, Any] = Depends(get_current_student),
+):
+    safe_name = Path(stored_name).name
+    file_path = UPLOAD_ROOT / str(student["id"]) / safe_name
+    if not file_path.exists() or not file_path.is_file():
+        raise HTTPException(status_code=404, detail="Uploaded file not found.")
+    return FileResponse(path=file_path, filename=safe_name)
 
 
 # --- Deadline Reminders ---

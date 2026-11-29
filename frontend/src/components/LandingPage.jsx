@@ -7,6 +7,15 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+const OPPORTUNITY_TRACKS = [
+  'Scholarships',
+  'Internships',
+  'Fellowships',
+  'Hackathons',
+  'Free Courses',
+  'Mentorships',
+];
+
 export default function LandingPage({ onGetStarted, onExplore, lowBandwidth, t }) {
   const copy = t.landing;
 
@@ -79,6 +88,26 @@ export default function LandingPage({ onGetStarted, onExplore, lowBandwidth, t }
         </div>
       </section>
 
+      {/* Clean 6-Category Strip */}
+      <section className="border-t border-stone-200/80 bg-[#F7F4ED]/60 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+          <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+            {copy.categoriesLabel || 'Opportunities in One Place'}
+          </span>
+          <div className="flex flex-wrap justify-center gap-2">
+            {OPPORTUNITY_TRACKS.map((track) => (
+              <button
+                key={track}
+                onClick={onExplore}
+                className="rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-teal-700 hover:text-teal-900"
+              >
+                {track}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Simple 3-Column Overview */}
       <section className="border-t border-stone-200 bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -123,6 +152,27 @@ export default function LandingPage({ onGetStarted, onExplore, lowBandwidth, t }
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Clean Bottom CTA */}
+      <section className="border-t border-stone-200 bg-[#FDFBF7] py-14">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+          <div>
+            <h2 className="text-xl font-bold text-zinc-900 sm:text-2xl">
+              {copy.ctaBottomTitle || 'Ready to unlock your next opportunity?'}
+            </h2>
+            <p className="mt-1 text-sm text-zinc-600">
+              {copy.ctaBottomSub || 'Create a free student profile in under 2 minutes.'}
+            </p>
+          </div>
+          <button
+            onClick={onGetStarted}
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-teal-900 px-6 py-3 text-sm font-semibold text-[#FDFBF7] hover:bg-teal-950"
+          >
+            {copy.ctaBottomBtn || 'Get Started Free'}
+            <ArrowRight className="h-4 w-4 text-amber-400" />
+          </button>
         </div>
       </section>
     </div>

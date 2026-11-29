@@ -1,21 +1,19 @@
 # Environment & secrets (NEVER commit .env)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Python / FastAPI
 backend/.venv/
 backend/__pycache__/
-backend/**/__pycache__/
-backend/*.db
-backend/.pytest_cache/
+**/__pycache__/
 *.pyc
+.pytest_cache/
+backend/pathbridge_local.db
 
 # Node / React / Vite
 frontend/node_modules/
 frontend/dist/
-frontend/.vite/
 
-# OS / Editor
+# OS / IDE
 .DS_Store
-*.log

@@ -41,6 +41,10 @@ export const TRANSLATIONS = {
       card2Desc: 'Get step-by-step help in simple English or regional languages to draft answers.',
       card3Title: 'Deadlines & Documents',
       card3Desc: 'Track due dates and keep your marksheets and certificates ready in one checklist.',
+      categoriesLabel: 'Opportunities in One Place',
+      ctaBottomTitle: 'Ready to unlock your next opportunity?',
+      ctaBottomSub: 'Create a free student profile in under 2 minutes.',
+      ctaBottomBtn: 'Get Started Free',
     },
     discover: {
       title: 'Explore Opportunities',
@@ -83,6 +87,10 @@ export const TRANSLATIONS = {
       card2Desc: 'सरल हिंदी या क्षेत्रीय भाषाओं में आवेदन के चरण और उत्तर लिखने में मदद पाएं।',
       card3Title: 'अंतिम तिथि और दस्तावेज़',
       card3Desc: 'अंतिम तिथियों को ट्रैक करें और अपने सभी प्रमाण पत्र एक चेकलिस्ट में तैयार रखें।',
+      categoriesLabel: 'एक ही जगह सभी अवसर',
+      ctaBottomTitle: 'अपना अगला अवसर पाने के लिए तैयार हैं?',
+      ctaBottomSub: '2 मिनट से कम समय में अपनी मुफ़्त छात्र प्रोफ़ाइल बनाएं।',
+      ctaBottomBtn: 'मुफ़्त शुरू करें',
     },
     discover: {
       title: 'अवसर खोजें',

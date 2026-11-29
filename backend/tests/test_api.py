@@ -86,6 +86,17 @@ def test_full_student_journey():
     assert toggle.status_code == 200
     assert toggle.json()["document"]["is_prepared"] is True
 
+    # 6b. Upload & Download Local Document
+    upload_res = client.post(
+        "/api/documents/upload",
+        headers=headers,
+        data={"document_name": "Bonafide certificate", "category": "Academic"},
+        files={"file": ("bonafide_sample.pdf", b"%PDF-1.4 sample content", "application/pdf")},
+    )
+    assert upload_res.status_code == 200
+    assert upload_res.json()["uploaded_file"] == "bonafide_sample.pdf"
+    assert upload_res.json()["document"]["is_prepared"] is True
+
     # 7. Deadline Reminder
     rem = client.post("/api/reminders", headers=headers, json={
         "opportunity_id": opp_id,

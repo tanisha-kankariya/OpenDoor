@@ -81,6 +81,35 @@ export const api = {
   getDocuments: () => request('/documents'),
   toggleDocument: (payload) =>
     request('/documents', { method: 'POST', body: JSON.stringify(payload) }),
+  uploadDocument: async (formData) => {
+    const token = getToken();
+    const res = await fetch(`${API_BASE}/documents/upload`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error((data && (data.detail || data.message)) || 'Upload failed.');
+    }
+    return data;
+  },
+  downloadDocument: async (storedName, originalName) => {
+    const token = getToken();
+    const res = await fetch(`${API_BASE}/documents/file/${encodeURIComponent(storedName)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error('Unable to download file.');
+    const blob = await res.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = originalName || storedName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(url);
+  },
   getReminders: () => request('/reminders'),
   createReminder: (payload) =>
     request('/reminders', { method: 'POST', body: JSON.stringify(payload) }),
