@@ -114,10 +114,6 @@ export const api = {
     request(`/documents/upload?document_name=${encodeURIComponent(documentName)}`, {
       method: 'DELETE',
     }),
-  deleteDocument: (documentName) =>
-    request(`/documents?document_name=${encodeURIComponent(documentName)}`, {
-      method: 'DELETE',
-    }),
   getReminders: () => request('/reminders'),
   createReminder: (payload) =>
     request('/reminders', { method: 'POST', body: JSON.stringify(payload) }),
