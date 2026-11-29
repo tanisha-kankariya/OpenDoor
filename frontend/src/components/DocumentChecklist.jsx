@@ -8,6 +8,8 @@ import {
   Upload,
   FileText,
   Download,
+  ShieldCheck,
+  AlertTriangle,
 } from 'lucide-react';
 import { api } from '../api';
 
@@ -81,7 +83,10 @@ export default function DocumentChecklist() {
         }
         return [...prev, res.document];
       });
-      setFeedback(`Uploaded "${res.uploaded_file}" for ${docName}.`);
+      const statusText = res.verification?.verification_status
+        ? ` (${res.verification.verification_status}: ${res.verification.verification_note})`
+        : '';
+      setFeedback(`Uploaded "${res.uploaded_file}" for ${docName}${statusText}`);
     } catch (err) {
       setError(err.message || 'Upload failed.');
     } finally {
@@ -213,16 +218,36 @@ export default function DocumentChecklist() {
 
                 <div className="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">
                   {fileMeta && (
-                    <button
-                      type="button"
-                      onClick={() => handleDownload(fileMeta)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-900 hover:bg-teal-100"
-                      title="Download uploaded file"
-                    >
-                      <FileText className="h-3.5 w-3.5" />
-                      <span className="max-w-[130px] truncate">{fileMeta.file_name}</span>
-                      <Download className="h-3 w-3" />
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleDownload(fileMeta)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-900 hover:bg-teal-100"
+                        title="Download uploaded file"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        <span className="max-w-[130px] truncate">{fileMeta.file_name}</span>
+                        <Download className="h-3 w-3" />
+                      </button>
+
+                      {fileMeta.verification_status && (
+                        <span
+                          title={fileMeta.verification_note || ''}
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                            fileMeta.verification_status === 'Verified'
+                              ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'
+                              : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
+                          }`}
+                        >
+                          {fileMeta.verification_status === 'Verified' ? (
+                            <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                          ) : (
+                            <AlertTriangle className="h-3 w-3 text-amber-600" />
+                          )}
+                          {fileMeta.verification_status}
+                        </span>
+                      )}
+                    </>
                   )}
 
                   <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-stone-100">

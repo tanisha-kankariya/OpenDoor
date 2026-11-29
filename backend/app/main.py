@@ -336,6 +336,58 @@ UPLOAD_ROOT = Path(__file__).resolve().parent.parent / "uploads"
 ALLOWED_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
 
+DOC_KEYWORDS = {
+    "academic marksheets": ["marksheet", "marks", "grade", "transcript", "result", "semester", "cgpa", "10th", "12th"],
+    "income certificate": ["income", "salary", "tehsil", "revenue", "ews", "family"],
+    "identity proof": ["aadhaar", "aadhar", "pan", "passport", "voter", "id", "identity", "license"],
+    "bank details": ["bank", "passbook", "account", "ifsc", "cheque", "statement"],
+    "bonafide certificate": ["bonafide", "college", "student", "enrollment", "institution"],
+    "updated resume / cv": ["resume", "cv", "curriculum"],
+}
+
+
+def verify_uploaded_document(document_name: str, orig_name: str, ext: str, content: bytes) -> Dict[str, str]:
+    """Verify file magic-bytes integrity and check basic document relevance."""
+    valid_sig = True
+    if ext == ".pdf":
+        valid_sig = content.lstrip().startswith(b"%PDF-")
+    elif ext == ".png":
+        valid_sig = content.startswith(b"\x89PNG\r\n\x1a\n")
+    elif ext in {".jpg", ".jpeg"}:
+        valid_sig = content.startswith(b"\xff\xd8\xff")
+    elif ext == ".docx":
+        valid_sig = content.startswith(b"PK\x03\x04")
+    elif ext == ".doc":
+        valid_sig = content.startswith(b"\xd0\xcf\x11\xe0")
+
+    if not valid_sig:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Document verification failed: '{orig_name}' is not a valid {ext.upper()} file (corrupted or renamed).",
+        )
+
+    size_kb = max(1, round(len(content) / 1024))
+    doc_key = document_name.strip().lower()
+    fname_lower = orig_name.lower()
+    expected_words = DOC_KEYWORDS.get(doc_key, [])
+
+    if len(content) < 512:
+        return {
+            "verification_status": "Needs Review",
+            "verification_note": f"Valid {ext.upper()} header, but file is unusually small ({len(content)} bytes). Please ensure it is readable.",
+        }
+
+    if expected_words and not any(w in fname_lower for w in expected_words):
+        return {
+            "verification_status": "Needs Review",
+            "verification_note": f"Valid {ext.upper()} ({size_kb} KB). Filename doesn't mention '{document_name}'—please double-check you uploaded the right file.",
+        }
+
+    return {
+        "verification_status": "Verified",
+        "verification_note": f"Valid {ext.upper()} file verified ({size_kb} KB).",
+    }
+
 
 @app.post("/api/documents/upload")
 async def upload_document(
@@ -360,6 +412,8 @@ async def upload_document(
             status_code=400, detail="File too large. Maximum size is 5 MB."
         )
 
+    verification = verify_uploaded_document(document_name, orig_name, ext, content)
+
     safe_base = re.sub(r"[^a-zA-Z0-9_.-]", "_", Path(orig_name).stem)[:60]
     safe_doc = re.sub(r"[^a-zA-Z0-9_-]", "_", document_name.strip())[:40]
     stored_filename = f"{safe_doc}_{safe_base}{ext}"
@@ -373,6 +427,8 @@ async def upload_document(
         "file_name": orig_name,
         "stored_name": stored_filename,
         "size_kb": max(1, round(len(content) / 1024)),
+        "verification_status": verification["verification_status"],
+        "verification_note": verification["verification_note"],
     })
 
     doc = db.upsert_document(
@@ -382,7 +438,11 @@ async def upload_document(
         True,
         meta_note,
     )
-    return {"document": doc, "uploaded_file": orig_name}
+    return {
+        "document": doc,
+        "uploaded_file": orig_name,
+        "verification": verification,
+    }
 
 
 @app.get("/api/documents/file/{stored_name}")
