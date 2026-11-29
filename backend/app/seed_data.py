@@ -21,7 +21,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "INR 50,000 per year tuition support + INR 10,000 book & laptop allowance",
         "deadline": "2027-01-15",
         "application_link": "https://example.org/pathbridge-demo/rural-stem-scholarship",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-20",
         "required_documents": [
             "Academic marksheets",
@@ -56,7 +56,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "INR 20,000/month stipend + 1:1 industry mentorship + pre-placement interview",
         "deadline": "2026-12-28",
         "application_link": "https://example.org/pathbridge-demo/first-gen-tech-internship",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-22",
         "required_documents": [
             "Academic marksheets",
@@ -90,7 +90,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "INR 12,000/month fellowship grant + INR 25,000 micro-project seed fund",
         "deadline": "2027-01-30",
         "application_link": "https://example.org/pathbridge-demo/grassroots-fellowship",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-18",
         "required_documents": [
             "Identity proof",
@@ -123,7 +123,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "INR 2,50,000 prize pool + cloud credits + direct startup incubation interviews",
         "deadline": "2026-12-20",
         "application_link": "https://example.org/pathbridge-demo/civictech-hackathon",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-25",
         "required_documents": [
             "Identity proof",
@@ -155,7 +155,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "Verified digital certificate + 3 portfolio projects + job board access",
         "deadline": "2027-02-15",
         "application_link": "https://example.org/pathbridge-demo/ai-cloud-free-cert",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-21",
         "required_documents": [
             "Identity proof"
@@ -186,7 +186,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "Bi-weekly 1:1 mentor calls + resume & LinkedIn overhaul + 2 mock interviews",
         "deadline": "2027-01-10",
         "application_link": "https://example.org/pathbridge-demo/bridgetoindustry-mentorship",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-19",
         "required_documents": [
             "Academic marksheets",
@@ -218,7 +218,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "Full tuition reimbursement up to INR 75,000/year + INR 1,500/month hostel support",
         "deadline": "2026-12-31",
         "application_link": "https://example.org/pathbridge-demo/post-matric-excellence",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-24",
         "required_documents": [
             "Academic marksheets",
@@ -253,7 +253,7 @@ SAMPLE_OPPORTUNITIES = [
         "benefits": "INR 18,000/month stipend + design portfolio review + remote work equipment allowance",
         "deadline": "2027-01-20",
         "application_link": "https://example.org/pathbridge-demo/product-design-internship",
-        "source_name": "PathBridge Verified Sample Dataset",
+        "source_name": "OpenDoor Verified Sample Dataset",
         "last_verified_date": "2026-11-23",
         "required_documents": [
             "Identity proof",

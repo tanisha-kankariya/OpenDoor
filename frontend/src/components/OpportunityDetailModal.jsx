@@ -144,7 +144,12 @@ export default function OpportunityDetailModal({
     setAppStatus(newStatus);
     try {
       await api.updateApplication({ opportunity_id: opp.id, status: newStatus });
-      setFeedback(`Application status updated to "${newStatus}".`);
+      if (newStatus === 'Applied' && opp.application_link) {
+        setFeedback('Status updated to "Applied". Redirecting to the application portal...');
+        window.open(opp.application_link, '_blank', 'noopener,noreferrer');
+      } else {
+        setFeedback(`Application status updated to "${newStatus}".`);
+      }
     } catch (err) {
       setFeedback(err.message);
     }
@@ -585,9 +590,15 @@ export default function OpportunityDetailModal({
                   href={opp.application_link}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => {
+                    if (student && appStatus !== 'Applied') {
+                      setAppStatus('Applied');
+                      api.updateApplication({ opportunity_id: opp.id, status: 'Applied' }).catch(() => {});
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-teal-900 px-4 py-2 text-xs font-semibold text-[#FDFBF7] hover:bg-teal-950"
                 >
-                  Sample Portal Link
+                  Apply &amp; Open Link
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

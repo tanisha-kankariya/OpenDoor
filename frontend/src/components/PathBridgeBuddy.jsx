@@ -19,7 +19,7 @@ export default function PathBridgeBuddy({ initialOppId = '', defaultLanguage = '
     {
       role: 'assistant',
       content:
-        'Hi! I am PathBridge Buddy. Pick an opportunity above (or ask a general question) and I will guide you step-by-step, explain documents, or help draft your answers!',
+        'Hi! I am OpenDoor Buddy. Pick an opportunity above (or ask a general question) and I will guide you step-by-step, explain documents, or help draft your answers!',
       ai_mode: 'ready',
     },
   ]);
@@ -167,7 +167,7 @@ export default function PathBridgeBuddy({ initialOppId = '', defaultLanguage = '
           {sending && (
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
-              PathBridge Buddy is thinking...
+              OpenDoor Buddy is thinking...
             </div>
           )}
         </div>

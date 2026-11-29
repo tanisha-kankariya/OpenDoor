@@ -51,7 +51,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             <p className="text-xs text-slate-500">
               {mode === 'register'
                 ? 'Start discovering personalized opportunities'
-                : 'Sign in to access your PathBridge dashboard'}
+                : 'Sign in to access your OpenDoor dashboard'}
             </p>
           </div>
         </div>

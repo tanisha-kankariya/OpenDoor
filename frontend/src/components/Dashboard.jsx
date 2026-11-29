@@ -270,14 +270,14 @@ export default function Dashboard({
               Need help applying?
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-emerald-800">
-              PathBridge Buddy can simplify eligibility rules, explain documents, or help draft essays.
+              OpenDoor Buddy can simplify eligibility rules, explain documents, or help draft essays.
             </p>
             <button
               onClick={() => onNavigate('buddy')}
               className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-800"
             >
               <Bot className="h-3.5 w-3.5" />
-              Open PathBridge Buddy
+              Open OpenDoor Buddy
             </button>
           </div>
         </div>

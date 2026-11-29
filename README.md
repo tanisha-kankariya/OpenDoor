@@ -1,9 +1,9 @@
-# PathBridge — Opportunity Access for Every Student
+# OpenDoor — Opportunity Access for Every Student
 
 > **“Your Future Shouldn’t Depend on Your Network.”**  
 > Built for the **Nerds Room Impact-Driven Hackathon (PS 06 – Students: Access & Career Mobility)**.
 
-PathBridge helps students from small towns, low-income backgrounds, and limited professional networks discover scholarships, internships, fellowships, competitions, free courses, and mentorship programmes—understand eligibility in simple language, prepare documents once, and track deadlines with AI guidance.
+OpenDoor helps students from small towns, low-income backgrounds, and limited professional networks discover scholarships, internships, fellowships, competitions, free courses, and mentorship programmes—understand eligibility in simple language, prepare documents once, and track deadlines with AI guidance.
 
 ---
 

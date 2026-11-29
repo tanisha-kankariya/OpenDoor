@@ -62,7 +62,7 @@ def evaluate_eligibility(student: Optional[Dict[str, Any]], opportunity: Dict[st
             "missing_requirements": [],
             "missing_profile_fields": ["Student Profile (Sign in required)"],
             "next_steps": [
-                "Create a free PathBridge student account or sign in.",
+                "Create a free OpenDoor student account or sign in.",
                 "Fill in your education level, academic percentage, and skills."
             ],
             "verified_rules_note": "Based on verified opportunity rules. Sign in to run a personalized check.",
@@ -169,7 +169,7 @@ def evaluate_eligibility(student: Optional[Dict[str, Any]], opportunity: Dict[st
         next_steps = [
             "Review the specific missing requirement(s) listed under 'Why Not Eligible?'.",
             "Use Opportunity Radar to find alternative programmes that match your current profile.",
-            "Ask PathBridge Buddy for similar opportunities you qualify for right now."
+            "Ask OpenDoor Buddy for similar opportunities you qualify for right now."
         ]
     elif missing_fields:
         status = "More information required"
@@ -182,7 +182,7 @@ def evaluate_eligibility(student: Optional[Dict[str, Any]], opportunity: Dict[st
         next_steps = [
             "Save this opportunity to your Deadline Tracker.",
             "Check the Document Checklist and mark required documents as prepared.",
-            "Open PathBridge Buddy for step-by-step application guidance."
+            "Open OpenDoor Buddy for step-by-step application guidance."
         ]
 
     return {

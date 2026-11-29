@@ -134,7 +134,7 @@ export default function ProfilePage({ onProfileUpdated }) {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Student Profile</h1>
           <p className="text-sm text-slate-600">
-            Keep your details accurate so PathBridge can verify eligibility and calculate match scores.
+            Keep your details accurate so OpenDoor can verify eligibility and calculate match scores.
           </p>
         </div>
         <div className="flex items-center gap-4">

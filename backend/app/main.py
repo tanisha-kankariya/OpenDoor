@@ -33,8 +33,8 @@ from app.models import (
 )
 
 app = FastAPI(
-    title="PathBridge API",
-    description="REST API for PathBridge – Opportunity Access for Every Student",
+    title="OpenDoor API",
+    description="REST API for OpenDoor – Opportunity Access for Every Student",
     version="1.0.0",
 )
 
@@ -51,7 +51,7 @@ app.add_middleware(
 def health_check() -> Dict[str, Any]:
     return {
         "status": "ok",
-        "service": "PathBridge API",
+        "service": "OpenDoor API",
         "database_mode": "supabase" if db.use_supabase else "local_sqlite_demo",
         "ai_mode": settings.ai_mode,
     }
@@ -187,7 +187,7 @@ def list_opportunities(
     return {
         "opportunities": results,
         "total": len(results),
-        "sample_data_notice": "All opportunities shown are verified sample demo entries for PathBridge.",
+        "sample_data_notice": "All opportunities shown are verified sample demo entries for OpenDoor.",
     }
 
 

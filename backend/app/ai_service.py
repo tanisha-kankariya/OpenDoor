@@ -86,7 +86,7 @@ async def generate_eligibility_explanation(
     status = rule_result["status"]
     if settings.ai_mode != "demo":
         system_prompt = (
-            "You are PathBridge Eligibility Advisor. Explain eligibility clearly and honestly in simple English. "
+            "You are OpenDoor Eligibility Advisor. Explain eligibility clearly and honestly in simple English. "
             "Never contradict the verified rule engine results. Do not invent eligibility rules."
         )
         user_prompt = (
@@ -115,14 +115,14 @@ async def generate_eligibility_explanation(
         reasons = "; ".join(rule_result["missing_requirements"])
         text = (
             f"[AI Demo Mode] You are currently not eligible for '{opportunity['title']}' because: {reasons} "
-            "Don't get discouraged — check Opportunity Radar on PathBridge for scholarships, fellowships, or "
+            "Don't get discouraged — check Opportunity Radar on OpenDoor for scholarships, fellowships, or "
             "internships tailored to your exact academic stage and background."
         )
     else:
         fields = ", ".join(rule_result["missing_profile_fields"])
         text = (
             f"[AI Demo Mode] We need a bit more information ({fields}) to give you a final eligibility verdict. "
-            "Complete those fields in your Student Profile, and PathBridge will immediately verify every requirement."
+            "Complete those fields in your Student Profile, and OpenDoor will immediately verify every requirement."
         )
     return {"ai_explanation": text, "ai_mode": "demo"}
 
@@ -158,7 +158,7 @@ async def chat_with_buddy(
 
     if settings.ai_mode != "demo":
         system_prompt = (
-            "You are PathBridge Buddy, a warm, encouraging AI mentor helping students from small towns and "
+            "You are OpenDoor Buddy, a warm, encouraging AI mentor helping students from small towns and "
             "underrepresented backgrounds understand and apply for opportunities. "
             "Use simple, jargon-free language. Give structured, actionable steps. "
             f"Respond in {language}."
@@ -176,24 +176,24 @@ async def chat_with_buddy(
     msg_lower = message.lower()
     if any(k in msg_lower for k in ["scam", "fake", "upi", "fee", "whatsapp", "otp", "fraud"]):
         reply = (
-            "[PathBridge Scam Shield — Demo Mode]\n\n"
+            "[OpenDoor Scam Shield — Demo Mode]\n\n"
             "🚩 **High-Risk Red Flags Detected:**\n"
             "• Legitimate scholarships and government/NGO fellowships **never** charge a ₹199 registration fee or ask for UPI/OTP transfers.\n"
             "• Always verify the official `.gov.in`, `.org`, or verified institution domain before uploading Aadhaar or bank details.\n"
-            "• Check the opportunity directly inside PathBridge's verified directory instead of forwarded WhatsApp links."
+            "• Check the opportunity directly inside OpenDoor's verified directory instead of forwarded WhatsApp links."
         )
     elif opportunity and any(k in msg_lower for k in ["document", "paper", "certificate", "upload"]):
         docs = opportunity.get("required_documents", [])
         reply = (
-            f"[PathBridge Buddy — Demo Mode]\n\n"
+            f"[OpenDoor Buddy — Demo Mode]\n\n"
             f"For **{opportunity['title']}**, you only need these specific documents:\n"
             + "\n".join(f"• {d}" for d in docs)
-            + "\n\nTip: Scan each document clearly in PDF format (under 2MB) and mark them off in your PathBridge Document Checklist!"
+            + "\n\nTip: Scan each document clearly in PDF format (under 2MB) and mark them off in your OpenDoor Document Checklist!"
         )
     elif opportunity and any(k in msg_lower for k in ["step", "apply", "how", "process", "guide"]):
         steps = opportunity.get("application_steps", [])
         reply = (
-            f"[PathBridge Buddy — Demo Mode]\n\n"
+            f"[OpenDoor Buddy — Demo Mode]\n\n"
             f"Here is your simple step-by-step plan for **{opportunity['title']}**:\n"
             + "\n".join(f"{idx + 1}. {s}" for idx, s in enumerate(steps))
             + f"\n\nTarget deadline: **{opportunity['deadline']}**. Try to finish 3 days early to avoid last-minute portal slowdowns."
@@ -204,7 +204,7 @@ async def chat_with_buddy(
         city = student.get("city") or student.get("state") or "your hometown" if student else "your hometown"
         target = opportunity["title"] if opportunity else "this opportunity"
         reply = (
-            f"[PathBridge Buddy — Demo Mode]\n\n"
+            f"[OpenDoor Buddy — Demo Mode]\n\n"
             f"Here is a strong, honest starter draft you can customize for **{target}**:\n\n"
             f"\"I am {name}, currently pursuing {course} from {city}. Growing up with limited access to formal career networks, "
             f"I have built strong self-discipline and hands-on curiosity. Through {target}, I aim to deepen my skills, "
@@ -214,13 +214,13 @@ async def chat_with_buddy(
     else:
         opp_hint = f" about **{opportunity['title']}**" if opportunity else ""
         reply = (
-            f"[PathBridge Buddy — Demo Mode]\n\n"
+            f"[OpenDoor Buddy — Demo Mode]\n\n"
             f"I'm here to help you{opp_hint}! You can ask me to:\n"
             "• **Explain eligibility** in simple terms\n"
             "• **List step-by-step instructions** to apply\n"
             "• **Clarify required documents** (like bonafide or income certificates)\n"
             "• **Draft or improve** your application short-answer response\n\n"
-            "*(Note: Live LLM API key is not configured, so you are seeing PathBridge Buddy's structured Demo Mode.)*"
+            "*(Note: Live LLM API key is not configured, so you are seeing OpenDoor Buddy's structured Demo Mode.)*"
         )
 
     return {"reply": reply, "ai_mode": "demo"}
@@ -257,7 +257,7 @@ async def translate_opportunity(opportunity: Dict[str, Any], language: str) -> D
                 "title": opportunity["title"],
                 "translated_block": ai_text.strip(),
                 "ai_mode": settings.ai_mode,
-                "note": f"Translated into {language} using PathBridge AI.",
+                "note": f"Translated into {language} using OpenDoor AI.",
             }
 
     labels = LANGUAGE_DEMO_LABELS.get(

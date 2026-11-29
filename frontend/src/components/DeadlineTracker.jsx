@@ -57,10 +57,16 @@ export default function DeadlineTracker({ onSelectOpportunity }) {
   const handleStatusChange = async (oppId, status) => {
     try {
       await api.updateApplication({ opportunity_id: oppId, status });
+      const target = applications.find((a) => a.opportunity_id === oppId);
       setApplications((prev) =>
         prev.map((a) => (a.opportunity_id === oppId ? { ...a, status } : a))
       );
-      setFeedback(`Updated status to "${status}".`);
+      if (status === 'Applied' && target?.opportunity?.application_link) {
+        setFeedback('Updated status to "Applied". Opening application link...');
+        window.open(target.opportunity.application_link, '_blank', 'noopener,noreferrer');
+      } else {
+        setFeedback(`Updated status to "${status}".`);
+      }
     } catch (err) {
       setError(err.message);
     }
